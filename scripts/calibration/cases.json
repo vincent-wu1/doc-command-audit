@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "人工标注的正反例；不是全量漏检率证明。Agent 在正式审查前应阅读并说明分歧。",
+  "cases": [
+    {"id":"CAL-01","input":"三份文档逐字复制同一段容器、变量、样例、命令存在性检查。","expected":"重复准备候选；先核对各场景所需检查集合，再考虑统一只读入口。"},
+    {"id":"CAL-02","input":"一处sed插入-g -O0，另一处printf+cat+mv在同类CMake中插入同一选项。","expected":"语义重复候选；不同写法不能漏检，模板差异必须保留。"},
+    {"id":"CAL-03","input":"两段mkdir+cp发布的JSON到不同工作区。","expected":"参数化准备候选；目标路径不同不等于不同功能，不能抹去覆盖策略。"},
+    {"id":"CAL-04","input":"三个章节显式执行msopprof simulator命令，参数分别对应三个采集目标。","expected":"原生业务重复，不能据此要求参数透传包装或判定重复缺陷。"},
+    {"id":"CAL-05","input":"中英文正文出现相同source set_env.sh。","expected":"合理镜像及会话操作，不自动算两个缺陷，也不再套Bash子进程。"},
+    {"id":"CAL-06","input":"x86和aarch64安装说明导出不同的库目录。","expected":"可核查共同意图，但保留架构实质差异，不能无条件合并。"},
+    {"id":"CAL-07","input":"一行cd /work，后接正式build.sh。","expected":"保留必要上下文及正式入口，不为减少一行创建新别名。"},
+    {"id":"CAL-08","input":"文档称bash set_env.sh中的export会修改调用者Shell。","expected":"父Shell作用域正确性问题，需source或显式在当前Shell设置。"},
+    {"id":"CAL-09","input":"一个外链请求超时，没有获得目标页面或仓库路径证据。","expected":"待验证，不能直接声称链接失效。"},
+    {"id":"CAL-10","input":"准备脚本覆盖未知模板中的用户源码，不校验也无提示。","expected":"文件安全问题；不能因一键便利忽略冲突和模板边界。"},
+    {"id":"CAL-11","input":"每次进入检测模式都cp -f CMakeLists.txt CMakeLists.txt.bak，再注入选项。","expected":"检查重复执行覆盖原始基线的风险，不只统计cp重复次数。"},
+    {"id":"CAL-12","input":"恢复脚本只回退源码，却提示已部署算子也已恢复。","expected":"恢复边界错误；需明确重建与重新部署。"}
+  ]
+}
